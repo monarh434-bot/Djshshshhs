@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0a0a0c" />
+  <title>Diamond Fortune Casino</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar glass">
+      <div class="brand-wrap">
+        <img class="brand-logo" src="assets/logo.jpeg" alt="Diamond Fortune logo" />
+        <div>
+          <div class="eyebrow">Telegram Mini App • GitHub Pages</div>
+          <h1>Diamond Fortune <span>Casino</span></h1>
+        </div>
+      </div>
+      <button class="ghost-btn" id="themeBadge">Black / Silver</button>
+    </header>
+
+    <main class="screen active" id="screen-home">
+      <section class="hero card card-hero">
+        <div class="hero-copy">
+          <div class="status-pill live">● Online Demo</div>
+          <h2>Премиальный чёрно‑серебристый стиль</h2>
+          <p>Свои игры, свой UI и своя логика. Интерфейс адаптирован под телефон и готов для дальнейшей сборки в Telegram Mini App.</p>
+          <div class="hero-metrics">
+            <div><span>Баланс</span><strong id="heroBalance">1,250.00 USDT</strong></div>
+            <div><span>Max Win</span><strong>3000x</strong></div>
+            <div><span>Bonus Bomb</span><strong>до 100x</strong></div>
+          </div>
+        </div>
+        <div class="hero-side glass">
+          <div class="hero-side-title">Featured Slot</div>
+          <div class="featured-name">Silver Bonanza</div>
+          <div class="featured-tags">
+            <span>Candy style</span>
+            <span>Bombs</span>
+            <span>Bonus</span>
+          </div>
+          <button class="primary-btn" data-nav="games">Играть сейчас</button>
+        </div>
+      </section>
+
+      <section class="section-head">
+        <div>
+          <div class="eyebrow">Lobby</div>
+          <h3>Карточки игр</h3>
+        </div>
+      </section>
+
+      <section class="games-grid">
+        <article class="game-card active-spark">
+          <div class="game-icon">💎</div>
+          <div class="game-title">Silver Bonanza</div>
+          <div class="game-desc">Слот с candy‑атмосферой, бомбами и бонусным раундом.</div>
+          <div class="game-meta"><span>Max 3000x</span><span>Featured</span></div>
+          <button class="secondary-btn" data-nav="games">Открыть</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">🎲</div>
+          <div class="game-title">Dice Rush</div>
+          <div class="game-desc">Быстрая ставка на множитель с лаконичной механикой.</div>
+          <div class="game-meta"><span>Fast</span><span>Demo</span></div>
+          <button class="secondary-btn" data-nav="games">Скоро</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">💣</div>
+          <div class="game-title">Mines Black</div>
+          <div class="game-desc">Поле с минами в тёмном стиле и растущим риском.</div>
+          <div class="game-meta"><span>Risk</span><span>Demo</span></div>
+          <button class="secondary-btn" data-nav="games">Скоро</button>
+        </article>
+
+        <article class="game-card">
+          <div class="game-icon">🚀</div>
+          <div class="game-title">Crash Pulse</div>
+          <div class="game-desc">Классический рост множителя до моментального обрыва.</div>
+          <div class="game-meta"><span>Live Feel</span><span>Demo</span></div>
+          <button class="secondary-btn" data-nav="games">Скоро</button>
+        </article>
+      </section>
+    </main>
+
+    <main class="screen" id="screen-games">
+      <section class="section-head top-gap">
+        <div>
+          <div class="eyebrow">Main Slot</div>
+          <h3>Silver Bonanza</h3>
+        </div>
+        <div class="status-pill">Demo Mode</div>
+      </section>
+
+      <section class="slot-layout">
+        <div class="slot-panel card">
+          <div class="slot-header">
+            <div>
+              <div class="slot-title">Candy Bomb Slot</div>
+              <div class="slot-sub">Бомбы суммируются. Bonus запускает раунд с шансом на 100x.</div>
+            </div>
+            <div class="max-badge">Max Win 3000x</div>
+          </div>
+
+          <div class="reels-frame">
+            <div class="reels" id="reels"></div>
+          </div>
+
+          <div class="slot-payline">
+            <span>Символы:</span>
+            <span>🍬 🍭 🍇 🍋 💎 💣 ⭐</span>
+          </div>
+
+          <div class="controls-grid">
+            <label class="field">
+              <span>Ставка</span>
+              <div class="stepper">
+                <button class="step-btn" id="betDown">−</button>
+                <input type="number" id="betInput" min="1" step="1" value="10" />
+                <button class="step-btn" id="betUp">+</button>
+              </div>
+            </label>
+
+            <label class="field">
+              <span>Линий</span>
+              <div class="pill-static">6 x 5</div>
+            </label>
+
+            <label class="field">
+              <span>Bonus Bomb</span>
+              <div class="pill-static">до 100x</div>
+            </label>
+          </div>
+
+          <div class="action-row">
+            <button class="secondary-btn wide" id="quickSpin">Quick Spin</button>
+            <button class="primary-btn spin-btn" id="spinButton">Крутить слот</button>
+          </div>
+        </div>
+
+        <aside class="slot-sidebar">
+          <div class="card stat-card">
+            <div class="stat-label">Последний выигрыш</div>
+            <div class="stat-value" id="lastWin">0.00 USDT</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Последний множитель</div>
+            <div class="stat-value" id="lastMultiplier">0.00x</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Всего спинов</div>
+            <div class="stat-value" id="spinCount">0</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-label">Баланс</div>
+            <div class="stat-value" id="balanceValue">1250.00 USDT</div>
+          </div>
+          <div class="card rules-card">
+            <div class="rules-title">Как работает</div>
+            <ul>
+              <li>3+ одинаковых символа дают базовый выигрыш.</li>
+              <li>💣 увеличивает общий множитель спина.</li>
+              <li>⭐ включает bonus pick с наградой до 100x.</li>
+              <li>Ограничение выигрыша — 3000x от ставки.</li>
+            </ul>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <main class="screen" id="screen-wallet">
+      <section class="section-head top-gap">
+        <div>
+          <div class="eyebrow">Wallet</div>
+          <h3>Экран кошелька</h3>
+        </div>
+      </section>
+
+      <section class="wallet-stack">
+        <div class="wallet-card premium">
+          <div class="wallet-top">
+            <div>
+              <div class="eyebrow">Main Balance</div>
+              <div class="wallet-balance" id="walletBalance">1,250.00 USDT</div>
+            </div>
+            <div class="wallet-chip">TRC20 / ERC20</div>
+          </div>
+          <div class="wallet-actions">
+            <button class="primary-btn">Deposit</button>
+            <button class="secondary-btn">Withdraw</button>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card mini-card">
+            <div class="mini-title">Адрес депозита</div>
+            <div class="mono">0xD1A...F0RT...UNE</div>
+            <button class="ghost-btn small">Скопировать</button>
+          </div>
+          <div class="card mini-card">
+            <div class="mini-title">Статус сети</div>
+            <div class="network-good">● Ready</div>
+            <div class="muted">Демо экран для будущей серверной логики.</div>
+          </div>
+        </div>
+
+        <div class="card tx-card">
+          <div class="mini-title">Последние операции</div>
+          <div class="tx-list">
+            <div class="tx-row"><span>Deposit</span><strong>+500.00 USDT</strong></div>
+            <div class="tx-row"><span>Silver Bonanza</span><strong>-10.00 USDT</strong></div>
+            <div class="tx-row"><span>Win</span><strong>+82.50 USDT</strong></div>
+            <div class="tx-row"><span>Withdraw</span><strong>-120.00 USDT</strong></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <main class="screen" id="screen-profile">
+      <section class="section-head top-gap">
+        <div>
+          <div class="eyebrow">Profile</div>
+          <h3>Профиль игрока</h3>
+        </div>
+      </section>
+
+      <section class="profile-stack">
+        <div class="card profile-card">
+          <div class="profile-row">
+            <div class="avatar">DF</div>
+            <div>
+              <div class="profile-name">@guest_player</div>
+              <div class="muted">VIP Silver • Telegram Ready UI</div>
+            </div>
+          </div>
+          <div class="profile-stats">
+            <div><span>Уровень</span><strong>12</strong></div>
+            <div><span>Win Rate</span><strong>42%</strong></div>
+            <div><span>Best Hit</span><strong>186x</strong></div>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card mini-card">
+            <div class="mini-title">Статус аккаунта</div>
+            <div class="network-good">● Active</div>
+            <div class="muted">Готово для привязки к Telegram initData позже.</div>
+          </div>
+          <div class="card mini-card">
+            <div class="mini-title">Безопасность</div>
+            <div class="muted">PIN / 2FA / Wallet connect будут подключаться на серверном этапе.</div>
+          </div>
+        </div>
+
+        <div class="card tx-card">
+          <div class="mini-title">Персональные настройки</div>
+          <div class="settings-list">
+            <div class="setting-row"><span>Уведомления</span><span>Вкл.</span></div>
+            <div class="setting-row"><span>Анимации</span><span>Премиум</span></div>
+            <div class="setting-row"><span>Валюта</span><span>USDT</span></div>
+            <div class="setting-row"><span>Тема</span><span>Black / Silver</span></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav glass">
+      <button class="nav-item active" data-nav="home">Главная</button>
+      <button class="nav-item" data-nav="games">Игры</button>
+      <button class="nav-item" data-nav="wallet">Кошелёк</button>
+      <button class="nav-item" data-nav="profile">Профиль</button>
+    </nav>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
